@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!--
+      Content Security Policy.
+      - default-src 'self' — block third-party scripts/frames by default.
+      - script-src + 'wasm-unsafe-eval' for libraries that need it.
+      - connect-src allows the Supabase REST/realtime, the Lovable AI gateway,
+        and the Lovable CDN; expand cautiously when new third-party APIs are added.
+      - frame-src allows Zoom embeds for live calls + Google/Microsoft OAuth.
+      - 'unsafe-inline' on style-src is required for shadcn/ui (CSS-in-JS variants);
+        moving to nonces would need a server-rendered host.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'wasm-unsafe-eval' https://cdn.gpteng.co https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev;
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' data: https://fonts.gstatic.com;
+      img-src 'self' data: blob: https:;
+      media-src 'self' blob: https:;
+      connect-src 'self' https://*.supabase.co wss://*.supabase.co https://ai.gateway.lovable.dev https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev ws://localhost:* http://localhost:*;
+      frame-src 'self' https://*.zoom.us https://8x8.vc https://accounts.google.com https://login.microsoftonline.com;
+      worker-src 'self' blob:;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-ancestors 'self';
+      upgrade-insecure-requests
+    " />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Qafza | Leadership Coaching &amp; Mentoring Platform</title>
+    <meta name="description" content="Intelligent coaching and mentoring platform. Match, manage, and measure impact with AI-powered pairing, session tracking, and comprehensive analytics.">
+    <meta name="author" content="Qafza" />
+    <link rel="icon" href="/qafza-logo.png?v=4" type="image/png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8e8c0560-2dd8-4cf0-85b6-af762602c12c/id-preview-4cf9e7f5--2f9ee2c1-1536-4955-849d-d809507f3f66.lovable.app-1774691856726.png">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lovable_dev" />
+    <meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/8e8c0560-2dd8-4cf0-85b6-af762602c12c/id-preview-4cf9e7f5--2f9ee2c1-1536-4955-849d-d809507f3f66.lovable.app-1774691856726.png">
+    <meta property="og:title" content="Qafza | Leadership Coaching &amp; Mentoring Platform">
+    <meta name="twitter:title" content="Qafza | Leadership Coaching &amp; Mentoring Platform">
+    <meta property="og:description" content="Intelligent coaching and mentoring platform. Match, manage, and measure impact with AI-powered pairing, session tracking, and comprehensive analytics.">
+    <meta name="twitter:description" content="Intelligent coaching and mentoring platform. Match, manage, and measure impact with AI-powered pairing, session tracking, and comprehensive analytics.">
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
